@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UG Invest - Investment Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== LOGIN PAGE ===== */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), 0 0 40px rgba(102, 126, 234, 0.2);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            font-size: 40px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #764ba2;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #764ba2;
+        }
+
+        .form-group input {
+            padding: 12px 16px;
+            background: rgba(102, 126, 234, 0.05);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            color: #333;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(102, 126, 234, 0.5);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background: rgba(102, 126, 234, 0.1);
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+        }
+
+        .error-message {
+            padding: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid rgba(239, 68, 68, 0.5);
+            border-radius: 8px;
+            color: #c41e3a;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .toggle-auth p {
+            font-size: 14px;
+            color: #764ba2;
+            margin: 0;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: color 0.3s ease;
+            text-decoration: underline;
+        }
+
+        .toggle-btn:hover {
+            color: #764ba2;
+        }
+
+        /* ===== DASHBOARD PAGE ===== */
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            display: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+        }
+
+        .dashboard-container.active {
+            display: flex;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.8) 100%);
+            border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(245, 87, 108, 0.3);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .dashboard-main {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ===== BALANCE CARD ===== */
+        .balance-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), 0 0 30px rgba(102, 126, 234, 0.15);
+        }
+
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .balance-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .notification-badge {
+            font-size: 20px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .balance-item {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(240, 147, 251, 0.08) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.25);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .balance-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(240, 147, 251, 0.15) 100%);
+            border-color: rgba(102, 126, 234, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .balance-icon {
+            font-size: 32px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .balance-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .balance-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .balance-label {
+            font-size: 12px;
+            color: #764ba2;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .notification-banner {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(102, 126, 234, 0.08) 100%);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .notification-content {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .notification-icon {
+            font-size: 24px;
+        }
+
+        .notification-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .notification-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .notification-desc {
+            font-size: 12px;
+            color: #764ba2;
+            margin: 0;
+        }
+
+        /* ===== QUICK ACTIONS ===== */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 12px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(240, 147, 251, 0.08) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.25);
+            border-radius: 16px;
+            color: #333;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(240, 147, 251, 0.15) 100%);
+            border-color: rgba(102, 126, 234, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .action-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .action-icon {
+            font-size: 24px;
+        }
+
+        .action-label {
+            font-size: 11px;
+            color: #764ba2;
+        }
+
+        .action-btn.active .action-label {
+            color: #ffffff;
+        }
+
+        /* ===== PORTFOLIO ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .portfolio-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .portfolio-item:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.95) 100%);
+            border-color: rgba(102, 126, 234, 0.5);
+            transform: translateX(4px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .portfolio-item.blue {
+            border-left: 5px solid #3b82f6;
+        }
+
+        .portfolio-item.green {
+            border-left: 5px solid #10b981;
+        }
+
+        .portfolio-item.orange {
+            border-left: 5px solid #f59e0b;
+        }
+
+        .portfolio-icon {
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .portfolio-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .portfolio-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .portfolio-title {
+            font-size: 12px;
+            color: #764ba2;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .portfolio-section {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .portfolio-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 12px 0;
+        }
+
+        .transaction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(240, 147, 251, 0.08) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .transaction-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(240, 147, 251, 0.15) 100%);
+            transform: translateX(4px);
+        }
+
+        .transaction-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .transaction-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .transaction-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .transaction-date {
+            font-size: 12px;
+            color: #764ba2;
+        }
+
+        .transaction-amount {
+            font-size: 14px;
+            font-weight: 600;
+            color: #10b981;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navigation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border-top: 2px solid rgba(102, 126, 234, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 70px;
+            padding: 8px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            color: #764ba2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 12px;
+            width: 70px;
+        }
+
+        .nav-item:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-item.active {
+            color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(240, 147, 251, 0.2) 100%);
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* ===== RECHARGE PAGE ===== */
+        .recharge-container {
+            display: none;
+            background: #1a1a1a;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .recharge-container.active {
+            display: flex;
+        }
+
+        .recharge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #2a2a2a;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .recharge-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .back-btn {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .recharge-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .balance-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px;
+            background: #2a2a2a;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .balance-display .icon {
+            font-size: 24px;
+        }
+
+        .balance-display .info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .balance-display .label {
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .balance-display .amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .recharge-section {
+            margin-bottom: 24px;
+        }
+
+        .recharge-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .amount-input-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .currency-label {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+            min-width: 50px;
+        }
+
+        .amount-input {
+            flex: 1;
+            padding: 12px 16px;
+            background: #2a2a2a;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .amount-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .amount-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .preset-amounts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .preset-amount-btn {
+            padding: 14px;
+            background: transparent;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .preset-amount-btn:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .preset-amount-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+        }
+
+        .payment-method-section {
+            margin-bottom: 24px;
+        }
+
+        .payment-method-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .payment-method-btn .icon {
+            font-size: 20px;
+        }
+
+        .payment-method-btn .checkmark {
+            font-size: 18px;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            padding: 14px;
+            background: #666666;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: not-allowed;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .confirm-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+        }
+
+        .confirm-btn.active:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .help-link {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .help-link a {
+            color: #f5576c;
+            font-size: 14px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .help-link a:hover {
+            color: #f093fb;
+        }
+
+        .info-box {
+            background: #2a2a2a;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: #a0aec0;
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            color: #ffffff;
+        }
+
+        /* ===== PRODUCTS PAGE ===== */
+        .products-container {
+            display: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .products-container.active {
+            display: flex;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.8) 100%);
+            border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .products-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .products-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-card:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.95) 100%);
+            border-color: rgba(102, 126, 234, 0.5);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .product-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            font-size: 12px;
+            color: #764ba2;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .product-action {
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .product-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin: 0;
+        }
+
+        .modal-subtitle {
+            font-size: 12px;
+            color: #764ba2;
+            margin-top: 8px;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .modal-form input {
+            padding: 12px 16px;
+            background: rgba(102, 126, 234, 0.05);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            color: #333;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-form input:focus {
+            outline: none;
+            background: rgba(102, 126, 234, 0.1);
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn.confirm {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+        }
+
+        .modal-btn.confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .modal-btn.cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .modal-btn.cancel:hover {
+            background: #d0d0d0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+
+            .logo h1 {
+                font-size: 28px;
+            }
+
+            .balance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 12px;
+            }
+
+            .action-btn {
+                padding: 12px 8px;
+                gap: 6px;
+            }
+
+            .action-icon {
+                font-size: 20px;
+            }
+
+            .action-label {
+                font-size: 10px;
+            }
+
+            .nav-container {
+                height: 65px;
+                padding: 6px 0;
+            }
+
+            .nav-item {
+                width: 60px;
+                gap: 3px;
+                padding: 6px 10px;
+            }
+
+            .nav-icon {
+                font-size: 20px;
+            }
+
+            .nav-label {
+                font-size: 10px;
+            }
+
+            .preset-amounts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .placeholder {
+            text-align: center;
+            color: #ffffff;
+            padding: 40px 20px;
+            font-size: 16px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+            border-radius: 20px;
+            color: #764ba2;
+            font-weight: 500;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <span class="logo-icon">💰</span>
+                    <h1>UG Invest</h1>
+                </div>
+                <p class="tagline">Your Gateway to Smart Investments</p>
+            </div>
+
+            <form id="loginForm" class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+
+            <div class="toggle-auth">
+                <p>
+                    Don't have an account?
+                    <button type="button" class="toggle-btn" onclick="toggleSignUp()">Sign Up</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboardPage" class="container dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="app-title">UG Invest</h1>
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+
+        <div class="dashboard-main">
+            <div class="dashboard-content" id="dashboardContent">
+                <!-- Balance Card -->
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <h2>Your Investments</h2>
+                        <span class="notification-badge">🔔</span>
+                    </div>
+
+                    <div class="balance-grid">
+                        <div class="balance-item">
+                            <div class="balance-icon">💰</div>
+                            <div class="balance-info">
+                                <div class="balance-value" id="currentBalance">0</div>
+                                <div class="balance-label">Current Balance</div>
+                            </div>
+                        </div>
+
+                        <div class="balance-item">
+                            <div class="balance-icon">📈</div>
+                            <div class="balance-info">
+                                <div class="balance-value" id="cumulativeBalance">0</div>
+                                <div class="balance-label">Cumulative</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="notification-banner">
+                        <div class="notification-content">
+                            <span class="notification-icon">🔔</span>
+                            <div class="notification-text">
+                                <p class="notification-title">No Transactions Yet</p>
+                                <p class="notification-desc">Start investing to see your transactions here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="actions-grid">
+                    <button class="action-btn" onclick="openRecharge(event)">
+                        <div class="action-icon">💳</div>
+                        <div class="action-label">Recharge</div>
+                    </button>
+                    <button class="action-btn" onclick="selectAction(event, 'withdrawal')">
+                        <div class="action-icon">💸</div>
+                        <div class="action-label">Withdrawal</div>
+                    </button>
+                    <button class="action-btn" onclick="selectAction(event, 'help')">
+                        <div class="action-icon">🆘</div>
+                        <div class="action-label">Help</div>
+                    </button>
+                    <button class="action-btn" onclick="selectAction(event, 'checkin')">
+                        <div class="action-icon">✔️</div>
+                        <div class="action-label">Check in</div>
+                    </button>
+                </div>
+
+                <!-- Portfolio Overview -->
+                <div class="portfolio-section">
+                    <h4>Portfolio Overview</h4>
+                    <div class="portfolio-grid">
+                        <div class="portfolio-item blue">
+                            <div class="portfolio-icon">📊</div>
+                            <div class="portfolio-content">
+                                <div class="portfolio-value">0</div>
+                                <div class="portfolio-title">Total Investments</div>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-item green">
+                            <div class="portfolio-icon">📈</div>
+                            <div class="portfolio-content">
+                                <div class="portfolio-value">0</div>
+                                <div class="portfolio-title">Cumulative Returns</div>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-item orange">
+                            <div class="portfolio-icon">💰</div>
+                            <div class="portfolio-content">
+                                <div class="portfolio-value">0</div>
+                                <div class="portfolio-title">Withdrawals</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions -->
+                <div class="portfolio-section">
+                    <h4>Recent Transactions</h4>
+                    <div class="transaction-list">
+                        <div class="transaction-item">
+                            <div class="transaction-icon">📭</div>
+                            <div class="transaction-details">
+                                <div class="transaction-title">No Transactions</div>
+                                <div class="transaction-date">Start investing now</div>
+                            </div>
+                            <div class="transaction-amount">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="navigation">
+            <div class="nav-container">
+                <button class="nav-item active" onclick="switchTab(event, 'home')">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-label">Home</div>
+                </button>
+                <button class="nav-item" onclick="switchTab(event, 'products')">
+                    <div class="nav-icon">💼</div>
+                    <div class="nav-label">Products</div>
+                </button>
+                <button class="nav-item" onclick="switchTab(event, 'team')">
+                    <div class="nav-icon">👥</div>
+                    <div class="nav-label">Team</div>
+                </button>
+                <button class="nav-item" onclick="switchTab(event, 'profile')">
+                    <div class="nav-icon">👤</div>
+                    <div class="nav-label">Profile</div>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- RECHARGE PAGE -->
+    <div id="rechargePage" class="recharge-container">
+        <div class="recharge-header">
+            <h1>Recharge</h1>
+            <button class="back-btn" onclick="closeRecharge()">← Back</button>
+        </div>
+
+        <div class="recharge-content">
+            <!-- Balance Display -->
+            <div class="balance-display">
+                <div class="icon">💰</div>
+                <div class="info">
+                    <div class="label">Current Balance</div>
+                    <div class="amount"><span id="balanceDisplay">0</span> UGX</div>
+                </div>
+            </div>
+
+            <!-- Amount Section -->
+            <div class="recharge-section">
+                <h3>Amount</h3>
+                
+                <div class="amount-input-group">
+                    <div class="currency-label">UGX</div>
+                    <input type="number" id="amountInput" class="amount-input" placeholder="Enter amount" min="15000" oninput="validateAmount()">
+                </div>
+
+                <div class="preset-amounts">
+                    <button class="preset-amount-btn" onclick="selectPresetAmount(15000)">15,000</button>
+                    <button class="preset-amount-btn" onclick="selectPresetAmount(30000)">30,000</button>
+                    <button class="preset-amount-btn" onclick="selectPresetAmount(50000)">50,000</button>
+                    <button class="preset-amount-btn" onclick="selectPresetAmount(100000)">100,000</button>
+                    <button class="preset-amount-btn" onclick="selectPresetAmount(200000)">200,000</button>
+                    <button class="preset-amount-btn" onclick="selectPresetAmount(500000)">500,000</button>
+                </div>
+            </div>
+
+            <!-- Payment Method Section -->
+            <div class="payment-method-section">
+                <h3>Payment Method</h3>
+                <button class="payment-method-btn" onclick="selectPaymentMethod()">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span class="icon">🏦</span>
+                        <span>Bank</span>
+                    </div>
+                    <span class="checkmark">✓</span>
+                </button>
+            </div>
+
+            <!-- Confirm Button -->
+            <button class="confirm-btn" id="confirmBtn" onclick="confirmRecharge()" disabled>Confirm</button>
+
+            <!-- Help Link -->
+            <div class="help-link">
+                <a onclick="alert('Support: Contact us at support@uginvest.com')">Long delay in recharge? Click here</a>
+            </div>
+
+            <!-- Info Boxes -->
+            <div class="info-box">
+                <strong>1.</strong> The minimum recharge amount is UGX 15000. If it is lower than the minimum amount, the money will not be credited.
+            </div>
+
+            <div class="info-box">
+                <strong>2.</strong> The transfer amount must match the order you created, otherwise it will not be credited successfully.
+            </div>
+
+            <div class="info-box">
+                <strong>3.</strong> The wallet number filled in must be the same as the final payment wallet number.
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS PAGE -->
+    <div id="productsPage" class="products-container">
+        <div class="products-header">
+            <h1>Investment Products</h1>
+            <button class="back-btn" onclick="backToHome()">← Back</button>
+        </div>
+
+        <div class="products-content">
+            <div class="products-grid">
+                <!-- TV Product -->
+                <div class="product-card" onclick="openProductModal('tv')">
+                    <div class="product-icon">📺</div>
+                    <div class="product-name">Smart TV</div>
+                    <div class="product-description">55 inch 4K Smart TV</div>
+                    <button class="product-action" onclick="event.stopPropagation(); openProductModal('tv')">Buy Now</button>
+                </div>
+
+                <!-- Car Product -->
+                <div class="product-card" onclick="openProductModal('car')">
+                    <div class="product-icon">🚗</div>
+                    <div class="product-name">Vehicle</div>
+                    <div class="product-description">Brand New Car</div>
+                    <button class="product-action" onclick="event.stopPropagation(); openProductModal('car')">Buy Now</button>
+                </div>
+
+                <!-- Radio Product -->
+                <div class="product-card" onclick="openProductModal('radio')">
+                    <div class="product-icon">📻</div>
+                    <div class="product-name">Digital Radio</div>
+                    <div class="product-description">Portable FM/AM Radio</div>
+                    <button class="product-action" onclick="event.stopPropagation(); openProductModal('radio')">Buy Now</button>
+                </div>
+
+                <!-- Phone Product -->
+                <div class="product-card" onclick="openProductModal('phone')">
+                    <div class="product-icon">📱</div>
+                    <div class="product-name">Smartphone</div>
+                    <div class="product-description">Latest Model Phone</div>
+                    <button class="product-action" onclick="event.stopPropagation(); openProductModal('phone')">Buy Now</button>
+                </div>
+
+                <!-- Laptop Product -->
+                <div class="product-card" onclick="openProductModal('laptop')">
+                    <div class="product-icon">💻</div>
+                    <div class="product-name">Laptop</div>
+                    <div class="product-description">High Performance Laptop</div>
+                    <button class="product-action" onclick="event.stopPropagation(); openProductModal('laptop')">Buy Now</button>
+                </div>
+
+                <!-- Tablet Product -->
+                <div class="product-card" onclick="openProductModal('tablet')">
+                    <div class="product-icon">📟</div>
+                    <div class="product-name">Tablet</div>
+                    <div class="product-description">10 inch Display Tablet</div>
+                    <button class="product-action" onclick="event.stopPropagation(); openProductModal('tablet')">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT PURCHASE MODAL -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon">📺</div>
+                <h2 class="modal-title" id="modalTitle">Smart TV</h2>
+                <p class="modal-subtitle" id="modalSubtitle">55 inch 4K Smart TV</p>
+            </div>
+
+            <form class="modal-form" onsubmit="handlePurchase(event)">
+                <input type="text" id="productQuantity" placeholder="Quantity" min="1" max="10" required>
+                <input type="text" id="productDelivery" placeholder="Delivery Address" required>
+                <input type="email" id="productEmail" placeholder="Your Email" required>
+            </form>
+
+            <div class="modal-buttons">
+                <button class="modal-btn confirm" onclick="handlePurchase(event)">Confirm Purchase</button>
+                <button class="modal-btn cancel" onclick="closeProductModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentTab = 'home';
+        let currentBalance = 0;
+        let selectedAmount = null;
+        let selectedProduct = null;
+
+        const products = {
+            tv: {
+                name: 'Smart TV',
+                subtitle: '55 inch 4K Smart TV',
+                icon: '📺',
+                price: 2500000
+            },
+            car: {
+                name: 'Vehicle',
+                subtitle: 'Brand New Car',
+                icon: '🚗',
+                price: 50000000
+            },
+            radio: {
+                name: 'Digital Radio',
+                subtitle: 'Portable FM/AM Radio',
+                icon: '📻',
+                price: 350000
+            },
+            phone: {
+                name: 'Smartphone',
+                subtitle: 'Latest Model Phone',
+                icon: '📱',
+                price: 1800000
+            },
+            laptop: {
+                name: 'Laptop',
+                subtitle: 'High Performance Laptop',
+                icon: '💻',
+                price: 4500000
+            },
+            tablet: {
+                name: 'Tablet',
+                subtitle: '10 inch Display Tablet',
+                icon: '📟',
+                price: 1200000
+            }
+        };
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+
+            if (email && password) {
+                errorMsg.classList.remove('show');
+                currentUser = { email };
+                currentBalance = 0;
+                showDashboard();
+            } else {
+                errorMsg.textContent = 'Please fill in all fields';
+                errorMsg.classList.add('show');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('loginForm').reset();
+            showLoginPage();
+        }
+
+        function showLoginPage() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboardPage').classList.remove('active');
+            document.getElementById('rechargePage').classList.remove('active');
+            document.getElementById('productsPage').classList.remove('active');
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardPage').classList.add('active');
+            document.getElementById('rechargePage').classList.remove('active');
+            document.getElementById('productsPage').classList.remove('active');
+        }
+
+        function toggleSignUp() {
+            alert('Sign up functionality coming soon!');
+        }
+
+        function selectAction(e, actionId) {
+            const buttons = document.querySelectorAll('.action-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            e.target.closest('.action-btn').classList.add('active');
+
+            if (actionId === 'withdrawal') {
+                alert('💸 Withdrawal feature coming soon!');
+            } else if (actionId === 'help') {
+                alert('🆘 Help feature coming soon!');
+            } else if (actionId === 'checkin') {
+                alert('✅ Daily check-in: You earned 100 points!');
+            }
+        }
+
+        function switchTab(e, tab) {
+            currentTab = tab;
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            e.target.closest('.nav-item').classList.add('active');
+
+            if (tab === 'home') {
+                showDashboard();
+            } else if (tab === 'products') {
+                openProducts();
+            } else if (tab === 'team') {
+                showPlaceholder('👥 Our Team', 'Meet our expert investment team');
+            } else if (tab === 'profile') {
+                showPlaceholder('👤 My Profile', 'Email: ' + currentUser.email + '<br>Member since: 2024');
+            }
+        }
+
+        function showPlaceholder(title, content) {
+            const content_div = document.getElementById('dashboardContent');
+            content_div.innerHTML = '<div class="section-title">' + title + '</div><div class="placeholder">' + content + '</div>';
+            showDashboard();
+        }
+
+        // RECHARGE FUNCTIONS
+        function openRecharge(e) {
+            e.target.closest('.action-btn').classList.add('active');
+            document.getElementById('dashboardPage').classList.remove('active');
+            document.getElementById('rechargePage').classList.add('active');
+            document.getElementById('balanceDisplay').textContent = currentBalance.toLocaleString();
+        }
+
+        function closeRecharge() {
+            document.getElementById('rechargePage').classList.remove('active');
+            document.getElementById('dashboardPage').classList.add('active');
+            document.getElementById('amountInput').value = '';
+            selectedAmount = null;
+            document.querySelectorAll('.preset-amount-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('confirmBtn').disabled = true;
+        }
+
+        function selectPresetAmount(amount) {
+            selectedAmount = amount;
+            document.getElementById('amountInput').value = amount;
+            
+            document.querySelectorAll('.preset-amount-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            validateAmount();
+        }
+
+        function validateAmount() {
+            const amountInput = document.getElementById('amountInput');
+            const amount = parseInt(amountInput.value) || 0;
+            const confirmBtn = document.getElementById('confirmBtn');
+
+            if (amount >= 15000) {
+                confirmBtn.disabled = false;
+                confirmBtn.classList.add('active');
+                selectedAmount = amount;
+            } else {
+                confirmBtn.disabled = true;
+                confirmBtn.classList.remove('active');
+            }
+        }
+
+        function selectPaymentMethod() {
+            alert('💳 Bank payment method selected. Processing...');
+        }
+
+        function confirmRecharge() {
+            if (selectedAmount && selectedAmount >= 15000) {
+                currentBalance += selectedAmount;
+                document.getElementById('currentBalance').textContent = currentBalance.toLocaleString();
+                document.getElementById('cumulativeBalance').textContent = currentBalance.toLocaleString();
+                
+                alert('✅ Recharge successful!\n\nAmount: ' + selectedAmount.toLocaleString() + ' UGX\nNew Balance: ' + currentBalance.toLocaleString() + ' UGX');
+                
+                closeRecharge();
+            } else {
+                alert('❌ Please enter a valid amount (minimum 15,000 UGX)');
+            }
+        }
+
+        // PRODUCTS FUNCTIONS
+        function openProducts() {
+            document.getElementById('dashboardPage').classList.remove('active');
+            document.getElementById('productsPage').classList.add('active');
+        }
+
+        function backToHome() {
+            document.getElementById('productsPage').classList.remove('active');
+            document.getElementById('dashboardPage').classList.add('active');
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            navItems[0].classList.add('active');
+        }
+
+        function openProductModal(productId) {
+            selectedProduct = productId;
+            const product = products[productId];
+            
+            document.getElementById('modalIcon').textContent = product.icon;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalSubtitle').textContent = product.subtitle;
+            
+            document.getElementById('productQuantity').value = '1';
+            document.getElementById('productDelivery').value = '';
+            document.getElementById('productEmail').value = currentUser.email;
+            
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function handlePurchase(event) {
+            event.preventDefault();
+            
+            const product = products[selectedProduct];
+            const quantity = parseInt(document.getElementById('productQuantity').value) || 1;
+            const delivery = document.getElementById('productDelivery').value;
+            const email = document.getElementById('productEmail').value;
+            const totalPrice = product.price * quantity;
+
+            if (currentBalance < totalPrice) {
+                alert('❌ Insufficient balance!\n\nRequired: ' + totalPrice.toLocaleString() + ' UGX\nAvailable: ' + currentBalance.toLocaleString() + ' UGX');
+                return;
+            }
+
+            if (!delivery) {
+                alert('❌ Please enter a delivery address');
+                return;
+            }
+
+            currentBalance -= totalPrice;
+            document.getElementById('currentBalance').textContent = currentBalance.toLocaleString();
+            document.getElementById('cumulativeBalance').textContent = currentBalance.toLocaleString();
+
+            alert('✅ Purchase Successful!\n\n' + product.name + '\nQuantity: ' + quantity + '\nTotal: ' + totalPrice.toLocaleString() + ' UGX\n\nDelivery to: ' + delivery + '\nConfirmation sent to: ' + email);
+            
+            closeProductModal();
+            backToHome();
+        }
+
+        // Show login page on load
+        showLoginPage();
+    </script>
+</body>
+</html>
